@@ -1,9 +1,14 @@
 """
-Function uses recursion to find an item (key) that is located inside
-a box with many items, including more boxes.
-By calling the function again when the key hasn't been found in the first
-box, we can effectively search every box even if we don't know how many
-boxes deep the sub-boxes run.
+Recursively searches for `key` inside a nested list structure ("boxes within boxes").
+
+The function performs a depth-first search: each element is inspected once, and
+if an element is itself a list, the function recurses into it.
+
+Time complexity is O(n), where n is the total number of items across all boxes.
+Space complexity is O(d), where d is the maximum nesting depth.
+
+This is efficient for typical nested data, but extremely deep nesting may cause
+a large recursion depth.
 """
 
 def search_box(box, key):
