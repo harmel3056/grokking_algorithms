@@ -8,7 +8,9 @@ Time complexity is O(n), where n is the total number of items across all boxes.
 Space complexity is O(d), where d is the maximum nesting depth.
 
 This is efficient for typical nested data, but extremely deep nesting may cause
-a large recursion depth.
+a large recursion depth. The space cost is the only real concern here, because every call 
+has a stack frame including the local variable, the return address, and bookkeeping
+info; so deep nesting increases call-stack usage.
 """
 
 def search_box(box, key):
